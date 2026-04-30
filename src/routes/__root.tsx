@@ -1,4 +1,7 @@
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import { I18nProvider } from "@/lib/i18n";
+import { CartProvider } from "@/lib/cart";
+import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
 
@@ -6,8 +9,8 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h1 className="font-display text-7xl text-primary">404</h1>
+        <h2 className="mt-4 font-display text-xl text-foreground">Page not found</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           The page you're looking for doesn't exist or has been moved.
         </p>
@@ -29,21 +32,22 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
-    ],
-    links: [
+      { title: "Ayol Atelier — Handmade Uzbek Carpets & Felt" },
       {
-        rel: "stylesheet",
-        href: appCss,
+        name: "description",
+        content:
+          "Heritage handmade Uzbek carpets and felt artistry. Hand-knotted rugs, kilims and felted pieces from the Fergana Valley since 2012.",
       },
+      { name: "author", content: "Ayol Atelier" },
+      { property: "og:title", content: "Ayol Atelier — Handmade Uzbek Carpets & Felt" },
+      {
+        property: "og:description",
+        content: "Hand-knotted carpets and felt pieces from Uzbekistan, since 2012.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "stylesheet", href: appCss }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -65,5 +69,12 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
-  return <Outlet />;
+  return (
+    <I18nProvider>
+      <CartProvider>
+        <Outlet />
+        <Toaster position="top-center" richColors />
+      </CartProvider>
+    </I18nProvider>
+  );
 }
